@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pink Africa Politics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Hind Siliguri',sans-serif;
+background:#fff0f5;
+color:#3b1f2b;
+overflow-x:hidden;
+}
+
+/* ===== PINK BACKGROUND ===== */
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at top left,#ffb6c155,transparent 35%),
+radial-gradient(circle at bottom right,#ff69b455,transparent 35%),
+linear-gradient(135deg,#fff0f5,#ffe4ec,#fff7fa);
+z-index:-5;
+}
+
+/* ===== FLOATING BLOBS ===== */
+
+.blob{
+position:fixed;
+border-radius:50%;
+filter:blur(70px);
+opacity:.35;
+z-index:-1;
+animation:float 8s ease-in-out infinite;
+}
+
+.blob1{
+width:300px;
+height:300px;
+background:#ff69b4;
+top:-100px;
+left:-80px;
+}
+
+.blob2{
+width:250px;
+height:250px;
+background:#ff1493;
+bottom:-80px;
+right:-60px;
+animation-delay:3s;
+}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-25px);
+}
+}
+
+/* ===== NAV ===== */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,.65);
+backdrop-filter:blur(15px);
+z-index:999;
+border-bottom:1px solid rgba(255,105,180,.2);
+}
+
+.logo{
+font-size:30px;
+font-family:'Playfair Display',serif;
+color:#d81b60;
+font-weight:700;
+}
+
+nav ul{
+display:flex;
+gap:24px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:#7a294d;
+font-size:17px;
+transition:.4s;
+}
+
+nav a:hover{
+color:#ff1493;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:130px 8% 80px;
+}
+
+.hero-wrap{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.hero-text h1{
+font-size:76px;
+line-height:1.1;
+font-family:'Playfair Display',serif;
+margin-bottom:25px;
+color:#d81b60;
+}
+
+.hero-text p{
+font-size:22px;
+line-height:2;
+color:#5a3144;
+margin-bottom:35px;
+}
+
+.hero-btn{
+display:inline-block;
+padding:16px 38px;
+background:linear-gradient(45deg,#ff1493,#ff69b4);
+color:white;
+text-decoration:none;
+border-radius:50px;
+font-size:18px;
+font-weight:700;
+box-shadow:0 10px 25px rgba(255,20,147,.3);
+transition:.5s;
+}
+
+.hero-btn:hover{
+transform:translateY(-5px) scale(1.05);
+}
+
+.hero-image{
+position:relative;
+}
+
+.hero-image img{
+width:100%;
+border-radius:35px;
+border:8px solid white;
+box-shadow:0 20px 40px rgba(255,105,180,.2);
+}
+
+/* ===== GLASS CARD ===== */
+
+.glass{
+position:absolute;
+bottom:-20px;
+left:-20px;
+background:rgba(255,255,255,.45);
+backdrop-filter:blur(12px);
+padding:20px 28px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+font-size:20px;
+font-weight:700;
+color:#c2185b;
+}
+
+/* ===== SECTION ===== */
+
+section{
+padding:100px 8%;
+}
+
+.section-title{
+font-size:55px;
+text-align:center;
+margin-bottom:70px;
+font-family:'Playfair Display',serif;
+color:#d81b60;
+position:relative;
+}
+
+.section-title::after{
+content:"";
+width:120px;
+height:4px;
+background:#ff1493;
+display:block;
+margin:20px auto;
+border-radius:20px;
+}
+
+/* ===== CARDS ===== */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:35px;
+}
+
+.card{
+background:rgba(255,255,255,.65);
+backdrop-filter:blur(15px);
+padding:35px;
+border-radius:30px;
+box-shadow:0 10px 35px rgba(255,105,180,.12);
+border:1px solid rgba(255,255,255,.4);
+transition:.5s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:6px;
+background:linear-gradient(90deg,#ff1493,#ff69b4);
+}
+
+.card:hover{
+transform:translateY(-12px);
+}
+
+.card h3{
+font-size:32px;
+margin-bottom:20px;
+color:#c2185b;
+}
+
+.card p{
+font-size:19px;
+line-height:2;
+color:#5a3144;
+}
+
+.card ul{
+padding-left:20px;
+margin-top:20px;
+}
+
+.card li{
+font-size:18px;
+margin-bottom:14px;
+}
+
+/* ===== IMAGE ===== */
+
+.image-box{
+margin-top:28px;
+overflow:hidden;
+border-radius:25px;
+}
+
+.image-box img{
+width:100%;
+transition:1s;
+}
+
+.image-box:hover img{
+transform:scale(1.08);
+}
+
+/* ===== QUOTE ===== */
+
+.quote{
+margin-top:35px;
+padding:35px;
+background:#fff;
+border-left:6px solid #ff1493;
+border-radius:20px;
+font-size:25px;
+line-height:1.9;
+font-style:italic;
+color:#d81b60;
+box-shadow:0 10px 25px rgba(255,105,180,.1);
+}
+
+/* ===== TIMELINE ===== */
+
+.timeline{
+position:relative;
+max-width:1100px;
+margin:auto;
+}
+
+.timeline::before{
+content:"";
+position:absolute;
+left:50%;
+top:0;
+width:5px;
+height:100%;
+background:#ff1493;
+transform:translateX(-50%);
+}
+
+.t-item{
+position:relative;
+width:50%;
+padding:30px;
+}
+
+.t-item:nth-child(odd){
+left:0;
+}
+
+.t-item:nth-child(even){
+left:50%;
+}
+
+.t-content{
+background:rgba(255,255,255,.7);
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(255,105,180,.12);
+border-top:5px solid #ff1493;
+}
+
+.t-content h4{
+font-size:28px;
+margin-bottom:15px;
+color:#c2185b;
+}
+
+.t-content p{
+font-size:19px;
+line-height:1.9;
+}
+
+/* ===== FINAL ===== */
+
+.final{
+padding:120px 8%;
+background:
+linear-gradient(rgba(255,240,245,.85),rgba(255,240,245,.92)),
+url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+text-align:center;
+}
+
+.final h2{
+font-size:68px;
+font-family:'Playfair Display',serif;
+margin-bottom:30px;
+color:#d81b60;
+}
+
+.final p{
+font-size:26px;
+line-height:2;
+max-width:1000px;
+margin:auto;
+color:#5a3144;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+padding:60px;
+text-align:center;
+background:#ffe4ec;
+}
+
+footer h3{
+font-size:38px;
+color:#c2185b;
+margin-bottom:20px;
+font-family:'Playfair Display',serif;
+}
+
+footer p{
+font-size:20px;
+color:#6b3b50;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:992px){
+
+.hero-wrap{
+grid-template-columns:1fr;
+}
+
+.hero-text h1{
+font-size:52px;
+}
+
+.timeline::before{
+left:20px;
+}
+
+.t-item{
+width:100%;
+left:0 !important;
+padding-left:60px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo">Pink Africa</div>
+
+<ul>
+<li><a href="#sources">ইতিহাসের উৎস</a></li>
+<li><a href="#policy">মার্কিন নীতি</a></li>
+<li><a href="#security">নিরাপত্তা</a></li>
+<li><a href="#china">চীন বনাম যুক্তরাষ্ট্র</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-wrap">
+
+<div class="hero-text">
+
+<h1>আফ্রিকার ইতিহাস ও বিশ্ব রাজনীতি</h1>
+
+<p>
+মৌখিক ঐতিহ্য থেকে আধুনিক ভূ-রাজনীতি —
+আফ্রিকার ইতিহাস, মার্কিন যুক্তরাষ্ট্রের নীতি, নিরাপত্তা কৌশল,
+চীনের প্রতিযোগিতা এবং বৈশ্বিক শক্তির রাজনীতিকে সহজ ও সুন্দরভাবে জানুন।
+</p>
+
+<a href="#sources" class="hero-btn">Explore More</a>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=1600&auto=format&fit=crop">
+
+<div class="glass">
+🌍 Africa & Global Power
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SOURCES -->
+
+<section id="sources">
+
+<h2 class="section-title">📚 আফ্রিকার ইতিহাস রচনার উৎস</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>🎤 মৌখিক ঐতিহ্য</h3>
+
+<p>
+আফ্রিকার ইতিহাসের অন্যতম প্রধান উৎস হলো গল্প, গান, লোকগাঁথা ও মৌখিক স্মৃতি।
+</p>
+
+<ul>
+<li>গ্রিওদের ভূমিকা</li>
+<li>বংশপরম্পরার ইতিহাস</li>
+<li>লোকসংস্কৃতি</li>
+</ul>
+
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1400&auto=format&fit=crop">
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>📜 লিখিত উৎস</h3>
+
+<p>
+আরবি পর্যটক, ইউরোপীয় মিশনারি ও আফ্রিকান পাণ্ডুলিপি থেকে গুরুত্বপূর্ণ তথ্য জানা যায়।
+</p>
+
+<div class="quote">
+
+“তিম্বাকতুর পাণ্ডুলিপি প্রমাণ করে,
+আফ্রিকায় উচ্চশিক্ষা ও বিজ্ঞান চর্চা ছিল।”
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>🏺 প্রত্নতাত্ত্বিক উৎস</h3>
+
+<p>
+মিশরের পিরামিড, গ্রেট জিম্বাবুয়ে এবং প্রাচীন নিদর্শন আফ্রিকার অতীতকে তুলে ধরে।
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🧬 ভাষা ও ডিএনএ</h3>
+
+<p>
+ভাষাবিজ্ঞান ও ডিএনএ বিশ্লেষণের মাধ্যমে মানবজাতির আদি উৎস এবং বান্টু অভিবাসনের ইতিহাস জানা যায়।
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- POLICY -->
+
+<section id="policy">
+
+<h2 class="section-title">🇺🇸 স্নায়ুযুদ্ধোত্তর মার্কিন আফ্রিকা নীতি</h2>
+
+<div class="timeline">
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>🗳 গণতন্ত্রায়ন</h4>
+
+<p>
+বিল ক্লিনটনের সময় আফ্রিকায় গণতান্ত্রিক সংস্কার ও মানবাধিকারের ওপর জোর দেওয়া হয়।
+</p>
+
+</div>
+</div>
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>💹 AGOA</h4>
+
+<p>
+২০০০ সালে AGOA আইনের মাধ্যমে আফ্রিকান দেশগুলোকে শুল্কমুক্ত রপ্তানির সুযোগ দেওয়া হয়।
+</p>
+
+</div>
+</div>
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>🪖 AFRICOM</h4>
+
+<p>
+২০০৭ সালে আফ্রিকার জন্য আলাদা সামরিক কমান্ড গঠন করা হয়।
+</p>
+
+</div>
+</div>
+
+<div class="t-item">
+<div class="t-content">
+
+<h4>🏥 PEPFAR</h4>
+
+<p>
+এইচআইভি/এইডস নিয়ন্ত্রণে মার্কিন স্বাস্থ্য সহায়তা আফ্রিকায় বৈপ্লবিক পরিবর্তন আনে।
+</p>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- SECURITY -->
+
+<section id="security">
+
+<h2 class="section-title">⚔ নিরাপত্তা ও কৌশল</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>🛡 Counter-terrorism</h3>
+
+<p>
+৯/১১ এর পর সোমালিয়া ও সাহেল অঞ্চল মার্কিন নিরাপত্তা কৌশলের কেন্দ্রে চলে আসে।
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📡 গোয়েন্দা সহযোগিতা</h3>
+
+<p>
+স্থানীয় বাহিনীকে প্রশিক্ষণ, প্রযুক্তি ও গোয়েন্দা সহায়তা দেওয়া মার্কিন নীতির অংশ।
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>⚡ কৌশলগত খনিজ</h3>
+
+<p>
+কোবাল্ট ও লিথিয়ামের মতো খনিজের সরবরাহ নিশ্চিত করাও বর্তমান নীতির বড় লক্ষ্য।
+</p>
+
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=1400&auto=format&fit=crop">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CHINA -->
+
+<section id="china">
+
+<h2 class="section-title">🇨🇳 চীন বনাম যুক্তরাষ্ট্র</h2>
+
+<div class="card">
+
+<h3>🌍 নতুন প্রতিযোগিতা</h3>
+
+<p>
+বর্তমানে আফ্রিকায় সবচেয়ে বড় ভূ-রাজনৈতিক প্রতিযোগিতা হচ্ছে চীন ও যুক্তরাষ্ট্রের মধ্যে।
+</p>
+
+<ul>
+<li>চীনের BRI প্রকল্প</li>
+<li>যুক্তরাষ্ট্রের Prosper Africa</li>
+<li>অবকাঠামো ও বিনিয়োগ</li>
+<li>খনিজ সম্পদের প্রতিযোগিতা</li>
+</ul>
+
+<div class="quote">
+
+“আফ্রিকা এখন আর শুধু সাহায্যের ক্ষেত্র নয় —
+এটি ভবিষ্যতের শক্তির কেন্দ্র।”
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+
+<h2>🌸 AFRICA IN THE MODERN WORLD</h2>
+
+<p>
+আফ্রিকার ইতিহাস যেমন বৈচিত্র্যময়,
+তেমনি এর বর্তমান ভূ-রাজনৈতিক অবস্থানও অত্যন্ত গুরুত্বপূর্ণ।
+<br><br>
+বিশ্ব রাজনীতির প্রতিটি বড় শক্তি এখন আফ্রিকার দিকে তাকিয়ে আছে —
+সম্পদ, বাজার, নিরাপত্তা ও ভবিষ্যতের সম্ভাবনার জন্য।
+</p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>Pink Africa • Politics • History</h3>
+
+<p>
+Pink Aesthetic • Soft Glassmorphism • Modern Feminine UI • Elegant Interface
+</p>
+
+</footer>
+
+</body>
+</html>
